@@ -32,36 +32,34 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    function createItem(supplier) {
-        const li = document.createElement("li");
-        li.className = "supplier-item";
+    // Build one table row: #, Name, Address, Phone Number
+    function createRow(supplier, index) {
+        const tr = document.createElement("tr");
 
-        const name = document.createElement("div");
-        name.className = "supplier-name";
-        const avatar = document.createElement("span");
-        avatar.className = "supplier-avatar";
-        avatar.textContent = supplier.name.trim().charAt(0).toUpperCase();
-        const nameText = document.createElement("strong");
-        nameText.textContent = supplier.name;
-        name.append(avatar, nameText);
+        const no = document.createElement("td");
+        no.className = "col-no";
+        no.textContent = index + 1;
 
-        const address = document.createElement("div");
-        address.className = "supplier-address";
-        address.innerHTML = '<i class="fa-solid fa-location-dot"></i>';
-        const addressText = document.createElement("span");
-        addressText.textContent = supplier.address;
-        address.appendChild(addressText);
+        const name = document.createElement("td");
+        name.className = "col-name";
+        name.dataset.label = "Name";
+        name.textContent = supplier.name;
 
-        const phone = document.createElement("a");
-        phone.className = "supplier-phone";
-        phone.href = "tel:" + supplier.phone.replace(/[^\d+]/g, "");
-        phone.innerHTML = '<i class="fa-solid fa-phone"></i>';
-        const phoneText = document.createElement("span");
-        phoneText.textContent = supplier.phone;
-        phone.appendChild(phoneText);
+        const address = document.createElement("td");
+        address.className = "col-address";
+        address.dataset.label = "Address";
+        address.textContent = supplier.address;
 
-        li.append(name, address, phone);
-        return li;
+        const phone = document.createElement("td");
+        phone.className = "col-phone";
+        phone.dataset.label = "Phone Number";
+        const phoneLink = document.createElement("a");
+        phoneLink.href = "tel:" + supplier.phone.replace(/[^\d+]/g, "");
+        phoneLink.textContent = supplier.phone;
+        phone.appendChild(phoneLink);
+
+        tr.append(no, name, address, phone);
+        return tr;
     }
 
     function render(filter) {
@@ -71,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
             s.address.toLowerCase().includes(term)
         );
 
-        list.replaceChildren(...matches.map(createItem));
+        list.replaceChildren(...matches.map(createRow));
         count.textContent = matches.length + " of " + suppliers.length + " suppliers";
         empty.hidden = matches.length > 0;
     }

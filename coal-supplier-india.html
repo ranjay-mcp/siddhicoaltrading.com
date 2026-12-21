@@ -83,13 +83,19 @@
                 <span class="supplier-count" id="supplierCount"></span>
             </div>
 
-            <div class="supplier-list-head" aria-hidden="true">
-                <span>Supplier Name</span>
-                <span>Address</span>
-                <span>Contact Number</span>
+            <div class="supplier-table-wrap">
+                <table class="supplier-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-no">#</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Address</th>
+                            <th scope="col">Phone Number</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supplierList"></tbody>
+                </table>
             </div>
-
-            <ul class="supplier-list" id="supplierList"></ul>
 
             <p class="supplier-empty" id="supplierEmpty" hidden>
                 No suppliers match your search.

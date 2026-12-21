@@ -1516,9 +1516,8 @@ body > .whatsapp{
             }
         }
     
-
 /* =========================================================
-   SUPPLIER LIST (coal-supplier-india.html)
+   SUPPLIER TABLE (coal-supplier-india.html)
    ========================================================= */
 
 .supplier-toolbar{
@@ -1558,92 +1557,108 @@ body > .whatsapp{
     color:#68635b;
     font-size:14px;
 }
-.supplier-list-head,
-.supplier-item{
-    display:grid;
-    grid-template-columns:1.1fr 1.6fr .9fr;
-    gap:20px;
-    align-items:center;
+
+/* Table container: rounded border, scrolls sideways if very narrow */
+.supplier-table-wrap{
+    width:100%;
+    overflow-x:auto;
+    border:1px solid #e2d9c6;
+    border-radius:8px;
+    box-shadow:0 4px 18px rgba(34,32,29,.06);
 }
-.supplier-list-head{
-    padding:12px 22px;
+.supplier-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+}
+
+/* Column titles */
+.supplier-table thead th{
     background:var(--coal-dark);
     color:#fff;
+    text-align:left;
     font-size:13px;
     font-weight:700;
     text-transform:uppercase;
     letter-spacing:1px;
-    border-radius:6px 6px 0 0;
+    padding:15px 20px;
+    border-bottom:3px solid var(--coal-gold);
+    white-space:nowrap;
 }
-.supplier-list{
-    list-style:none;
-    margin:0;
-    padding:0;
-    border:1px solid #e6dfd1;
-    border-top:none;
-    border-radius:0 0 6px 6px;
-    overflow:hidden;
+
+/* Rows */
+.supplier-table tbody td{
+    padding:15px 20px;
+    vertical-align:top;
+    line-height:1.6;
+    border-bottom:1px solid #ece4d4;
 }
-.supplier-item{
-    padding:18px 22px;
-    background:#fff;
-    border-top:1px solid #eee7da;
-    transition:background .2s;
+.supplier-table tbody tr:last-child td{border-bottom:none}
+
+/* Alternate row colours */
+.supplier-table tbody tr:nth-child(odd){background:#ffffff}
+.supplier-table tbody tr:nth-child(even){background:#f7f3e9}
+.supplier-table tbody tr:hover{background:#efe3c6}
+
+/* Column widths and styles */
+.supplier-table .col-no{
+    width:60px;
+    text-align:center;
+    color:#8a847a;
+    font-weight:700;
 }
-.supplier-item:first-child{border-top:none}
-.supplier-item:hover{background:var(--coal-cream)}
-.supplier-name{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.supplier-table .col-name{
+    width:28%;
+    font-weight:700;
     color:var(--coal-dark);
 }
-.supplier-avatar{
-    flex:0 0 40px;
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--coal-gold);
-    color:#211e18;
-    font-weight:800;
+.supplier-table .col-phone{
+    width:200px;
+    white-space:nowrap;
 }
-.supplier-address,
-.supplier-phone{
-    display:flex;
-    align-items:flex-start;
-    gap:9px;
-    line-height:1.6;
-}
-.supplier-address i,
-.supplier-phone i{
-    color:var(--coal-gold);
-    margin-top:5px;
-}
-.supplier-phone{
+.supplier-table .col-phone a{
     color:var(--coal-dark);
     font-weight:700;
-    text-decoration:none;
 }
-.supplier-phone:hover{color:var(--coal-gold)}
+.supplier-table .col-phone a:hover{color:var(--coal-gold)}
+
 .supplier-empty{
     text-align:center;
     padding:30px;
     color:#68635b;
 }
 
-@media(max-width:760px){
-    .supplier-list-head{display:none}
-    .supplier-list{
-        border-top:1px solid #e6dfd1;
-        border-radius:6px;
+/* Mobile: each row becomes a card with its column title beside each value */
+@media(max-width:700px){
+    .supplier-table thead{display:none}
+    .supplier-table,
+    .supplier-table tbody,
+    .supplier-table tr,
+    .supplier-table td{
+        display:block;
+        width:100%;
     }
-    .supplier-item{
-        grid-template-columns:1fr;
+    .supplier-table tbody tr{
+        padding:10px 0;
+        border-bottom:1px solid #e2d9c6;
+    }
+    .supplier-table tbody tr:last-child{border-bottom:none}
+    .supplier-table tbody td{
+        display:grid;
+        grid-template-columns:115px 1fr;
         gap:10px;
+        padding:6px 16px;
+        border-bottom:none;
     }
-    .supplier-address,
-    .supplier-phone{padding-left:52px}
+    .supplier-table tbody td::before{
+        content:attr(data-label);
+        font-size:12px;
+        font-weight:700;
+        text-transform:uppercase;
+        letter-spacing:.5px;
+        color:#8a847a;
+    }
+    .supplier-table .col-no{display:none}
+    .supplier-table .col-name,
+    .supplier-table .col-phone{width:100%}
 }
