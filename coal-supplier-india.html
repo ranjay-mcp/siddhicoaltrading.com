@@ -35,236 +35,69 @@
 <div id="header-placeholder"></div>
 
 <main class="coal-page">
-
-    <!-- HERO -->
+    <!-- HERO / BANNER -->
     <section class="coal-hero">
         <div class="coal-container">
             <div class="coal-hero-content">
                 <span class="coal-label">Siddhi Coal & Trading</span>
 
-                <h1>Your Trusted Coal Supplier in India</h1>
+                <h1>Coal Supplier Directory</h1>
 
                 <p>
-                    Connecting businesses with coal sourcing and supply
-                    opportunities. Explore our coal products and discuss
-                    your industrial and bulk supply requirements with us.
+                    Find coal suppliers by name or location. Each listing
+                    shows the supplier's address and contact number.
                 </p>
 
                 <div class="coal-buttons">
-                    <a href="#coal-enquiry" class="coal-btn coal-btn-primary">
+                    <a href="#supplier-list" class="coal-btn coal-btn-primary">
+                        <i class="fa-solid fa-list"></i>
+                        View Suppliers
+                    </a>
+
+                    <a href="#coal-enquiry" class="coal-btn coal-btn-outline">
                         <i class="fa-solid fa-file-signature"></i>
                         Send Business Enquiry
                     </a>
-
-                    <a href="https://wa.me/91XXXXXXXXXX"
-                       class="coal-btn coal-btn-outline"
-                       target="_blank" rel="noopener">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        WhatsApp Us
-                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="coal-section">
-        <div class="coal-container">
-            <div class="coal-about-grid">
-
-                <div class="coal-about-image"></div>
-
-                <div class="coal-about-text">
-                    <span class="coal-label">About Our Business</span>
-
-                    <h2>Coal Sourcing & Supply Solutions</h2>
-
-                    <p>
-                        Siddhi Coal & Trading is focused on coal trading,
-                        sourcing and supply opportunities for industrial
-                        and commercial customers in India.
-                    </p>
-
-                    <p>
-                        We aim to build long-term business relationships
-                        through transparent communication, responsible
-                        sourcing and a customer-focused approach.
-                    </p>
-
-                    <p>
-                        Whether you are looking for regular coal supplies
-                        or a specific bulk requirement, connect with our
-                        team to discuss availability, specifications,
-                        pricing and delivery arrangements.
-                    </p>
-
-                    <a href="#coal-enquiry" class="coal-btn coal-btn-primary">
-                        Discuss Your Requirement
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="coal-section coal-section-light">
+    <!-- SUPPLIER LIST -->
+    <section class="coal-section" id="supplier-list">
         <div class="coal-container">
 
             <div class="coal-heading">
-                <span class="coal-label">Our Product Range</span>
-                <h2>Coal Products We Source</h2>
-                <p>
-                    Explore coal categories for different industrial and
-                    commercial applications. Actual availability and
-                    specifications are subject to confirmation.
-                </p>
+                <span class="coal-label">Our Network</span>
+                <h2>Coal Suppliers</h2>
+                <p>Search by supplier name, city or address.</p>
             </div>
 
-            <div class="coal-products">
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-fire"></i>
-                    <h3>Thermal Coal</h3>
-                    <p>
-                        Coal sourcing enquiries for thermal energy and
-                        industrial heating applications.
-                    </p>
+            <div class="supplier-toolbar">
+                <div class="supplier-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="supplierSearch"
+                           placeholder="Search suppliers..."
+                           aria-label="Search suppliers">
                 </div>
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-industry"></i>
-                    <h3>Industrial Coal</h3>
-                    <p>
-                        Coal supply enquiries for manufacturing units
-                        and industrial consumers.
-                    </p>
-                </div>
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-truck"></i>
-                    <h3>Steam Coal</h3>
-                    <p>
-                        Steam coal sourcing options for suitable
-                        industrial and commercial requirements.
-                    </p>
-                </div>
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-mountain"></i>
-                    <h3>Domestic Coal</h3>
-                    <p>
-                        Enquiries for domestically sourced coal,
-                        subject to sourcing permissions and availability.
-                    </p>
-                </div>
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-boxes-stacked"></i>
-                    <h3>Bulk Coal Supply</h3>
-                    <p>
-                        Discuss bulk quantity requirements, supply
-                        schedules and commercial terms with our team.
-                    </p>
-                </div>
-
-                <div class="coal-product-card">
-                    <i class="fa-solid fa-handshake"></i>
-                    <h3>Custom Coal Requirements</h3>
-                    <p>
-                        Share your required grade, GCV, ash content,
-                        moisture and quantity for a suitable proposal.
-                    </p>
-                </div>
-
+                <span class="supplier-count" id="supplierCount"></span>
             </div>
+
+            <div class="supplier-list-head" aria-hidden="true">
+                <span>Supplier Name</span>
+                <span>Address</span>
+                <span>Contact Number</span>
+            </div>
+
+            <ul class="supplier-list" id="supplierList"></ul>
+
+            <p class="supplier-empty" id="supplierEmpty" hidden>
+                No suppliers match your search.
+            </p>
+
         </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
-    <section class="coal-section">
-        <div class="coal-container">
-
-            <div class="coal-heading">
-                <span class="coal-label">Our Commitment</span>
-                <h2>Why Connect With Siddhi Coal & Trading?</h2>
-                <p>
-                    We believe in building dependable business relationships
-                    through professional communication and transparent dealings.
-                </p>
-            </div>
-
-            <div class="coal-benefits">
-
-                <div class="coal-benefit">
-                    <i class="fa-solid fa-handshake"></i>
-                    <h3>Business Relationships</h3>
-                    <p>Focus on long-term customer and supplier partnerships.</p>
-                </div>
-
-                <div class="coal-benefit">
-                    <i class="fa-solid fa-comments"></i>
-                    <h3>Transparent Communication</h3>
-                    <p>Clear discussions about specifications and commercial terms.</p>
-                </div>
-
-                <div class="coal-benefit">
-                    <i class="fa-solid fa-truck-fast"></i>
-                    <h3>Supply Coordination</h3>
-                    <p>Discuss transportation and delivery requirements.</p>
-                </div>
-
-                <div class="coal-benefit">
-                    <i class="fa-solid fa-headset"></i>
-                    <h3>Customer Support</h3>
-                    <p>Responsive communication for business enquiries.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="coal-section coal-process">
-        <div class="coal-container">
-
-            <div class="coal-heading">
-                <span class="coal-label">How We Work</span>
-                <h2>Our Business Enquiry Process</h2>
-                <p>
-                    A simple process to understand your coal supply requirements.
-                </p>
-            </div>
-
-            <div class="coal-process-grid">
-
-                <div class="coal-process-item">
-                    <div class="coal-process-number">01</div>
-                    <h3>Share Requirement</h3>
-                    <p>Tell us the coal grade, quantity and delivery location.</p>
-                </div>
-
-                <div class="coal-process-item">
-                    <div class="coal-process-number">02</div>
-                    <h3>Requirement Review</h3>
-                    <p>We review your specifications and sourcing requirements.</p>
-                </div>
-
-                <div class="coal-process-item">
-                    <div class="coal-process-number">03</div>
-                    <h3>Commercial Discussion</h3>
-                    <p>Discuss availability, pricing and delivery arrangements.</p>
-                </div>
-
-                <div class="coal-process-item">
-                    <div class="coal-process-number">04</div>
-                    <h3>Order Coordination</h3>
-                    <p>Proceed subject to agreed terms and applicable approvals.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
 
     <!-- ENQUIRY FORM -->
     <section class="coal-section coal-section-light" id="coal-enquiry">
@@ -438,6 +271,7 @@
 
 <!-- Component Loader -->
 <script src="assets/js/components.js"></script>
+<script src="assets/js/suppliers.js"></script>
 
 <script>
     // Update copyright year (only if the element exists)

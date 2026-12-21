@@ -1087,8 +1087,8 @@ body > .whatsapp{
             align-items: center;
             position: relative;
             background:
-                linear-gradient(90deg, rgba(18,17,15,.94), rgba(18,17,15,.62)),
-                url('../assets/images/hero-1.jpeg') center/cover no-repeat;
+                linear-gradient(90deg, rgba(18,17,15,.92), rgba(18,17,15,.55) 60%, rgba(18,17,15,.25)),
+                url('../assets/images/hero-5.jpeg') center/cover no-repeat;
             color: #fff;
         }
 
@@ -1516,3 +1516,134 @@ body > .whatsapp{
             }
         }
     
+
+/* =========================================================
+   SUPPLIER LIST (coal-supplier-india.html)
+   ========================================================= */
+
+.supplier-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+}
+.supplier-search{
+    position:relative;
+    flex:1;
+    max-width:420px;
+}
+.supplier-search i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8a847a;
+}
+.supplier-search input{
+    width:100%;
+    padding:12px 14px 12px 40px;
+    border:1px solid #ddd5c5;
+    border-radius:6px;
+    font-size:15px;
+    background:#fff;
+}
+.supplier-search input:focus{
+    outline:none;
+    border-color:var(--coal-gold);
+    box-shadow:0 0 0 3px rgba(198,155,69,.18);
+}
+.supplier-count{
+    color:#68635b;
+    font-size:14px;
+}
+.supplier-list-head,
+.supplier-item{
+    display:grid;
+    grid-template-columns:1.1fr 1.6fr .9fr;
+    gap:20px;
+    align-items:center;
+}
+.supplier-list-head{
+    padding:12px 22px;
+    background:var(--coal-dark);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    border-radius:6px 6px 0 0;
+}
+.supplier-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border:1px solid #e6dfd1;
+    border-top:none;
+    border-radius:0 0 6px 6px;
+    overflow:hidden;
+}
+.supplier-item{
+    padding:18px 22px;
+    background:#fff;
+    border-top:1px solid #eee7da;
+    transition:background .2s;
+}
+.supplier-item:first-child{border-top:none}
+.supplier-item:hover{background:var(--coal-cream)}
+.supplier-name{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--coal-dark);
+}
+.supplier-avatar{
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--coal-gold);
+    color:#211e18;
+    font-weight:800;
+}
+.supplier-address,
+.supplier-phone{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    line-height:1.6;
+}
+.supplier-address i,
+.supplier-phone i{
+    color:var(--coal-gold);
+    margin-top:5px;
+}
+.supplier-phone{
+    color:var(--coal-dark);
+    font-weight:700;
+    text-decoration:none;
+}
+.supplier-phone:hover{color:var(--coal-gold)}
+.supplier-empty{
+    text-align:center;
+    padding:30px;
+    color:#68635b;
+}
+
+@media(max-width:760px){
+    .supplier-list-head{display:none}
+    .supplier-list{
+        border-top:1px solid #e6dfd1;
+        border-radius:6px;
+    }
+    .supplier-item{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+    .supplier-address,
+    .supplier-phone{padding-left:52px}
+}
