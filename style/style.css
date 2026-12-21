@@ -100,6 +100,19 @@ a{color:inherit}
     white-space:nowrap;
 }
 .header-cta:hover{filter:brightness(1.06)}
+.menu-toggle{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    background:transparent;
+    border:1px solid rgba(214,162,58,.55);
+    border-radius:8px;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+}
 .mobile-note{display:none}
 
 /* =========================================================
@@ -862,7 +875,24 @@ body > .whatsapp{
 
 @media(max-width:980px){
 
+    .site-header .container{position:relative}
+    .menu-toggle{display:inline-flex;order:3}
     .main-nav{display:none}
+    .main-nav.open{
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:#101619;
+        border-bottom:1px solid rgba(214,162,58,.55);
+        padding:8px 20px 16px;
+    }
+    .main-nav.open a{padding:12px 0;width:100%}
+    .main-nav.open a.active:after{display:none}
     .header-cta{margin-left:auto}
 
     .cards{
