@@ -1058,7 +1058,7 @@ body > .whatsapp{
             position: relative;
             background:
                 linear-gradient(90deg, rgba(18,17,15,.94), rgba(18,17,15,.62)),
-                url('hero-1.jpeg') center/cover no-repeat;
+                url('../assets/images/hero-1.jpeg') center/cover no-repeat;
             color: #fff;
         }
 
@@ -1164,7 +1164,7 @@ body > .whatsapp{
         .coal-about-image {
             min-height: 370px;
             border-radius: 8px;
-            background: url('hero-2.jpeg') center/cover no-repeat;
+            background: url('../assets/images/hero-2.jpeg') center/cover no-repeat;
         }
 
         .coal-about-text h2 {

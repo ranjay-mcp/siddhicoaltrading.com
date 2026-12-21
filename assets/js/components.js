@@ -11,6 +11,14 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .then(data => {
             document.getElementById("header-placeholder").innerHTML = data;
+
+            // Highlight the nav link for the current page
+            const currentPage = window.location.pathname.split("/").pop() || "index.html";
+            document.querySelectorAll(".main-nav a").forEach(link => {
+                if (link.getAttribute("href") === currentPage) {
+                    link.classList.add("active");
+                }
+            });
         })
         .catch(error => {
             console.error("Header loading error:", error);
